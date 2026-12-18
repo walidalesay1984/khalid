@@ -91,10 +91,18 @@ function startPronunciationTest(){
  retryCorrectWord=false;isListening=true;$('start').disabled=true;$('start').textContent='🎤 يستمع لك';
  $('status').textContent='قل كلمة '+activeWord().en+' بهدوء. سأقبل النطق القريب من الصحيح ❤️';
  recognition.onresult=(event)=>{
-  const alternatives=Array.from(event.results[0]||[]).map(x=>x.transcript||'');
+  const alternatives=Array.from(event.results[0]||[]).map(x=>({text:x.transcript||'',confidence:typeof x.confidence==='number'?x.confidence:1}));
   const target=activeWord().en;
-  const best=alternatives.reduce((score,spoken)=>Math.max(score,similarity(spoken,target)),0);
-  const threshold=normalize(target).length<=5?0.64:0.67;
+  // Compare the whole transcript and individual spoken words so short phrases
+  // do not unfairly fail, while keeping a higher bar for short target words.
+  const best=alternatives.reduce((score,item)=>{
+   const parts=normalize(item.text).split(/\\s+/).filter(Boolean);
+   const candidates=[item.text,...parts];
+   const scoreForItem=Math.max(...candidates.map(spoken=>similarity(spoken,target)));
+   return Math.max(score, item.confidence<0.18?scoreForItem*0.85:scoreForItem);
+  },0);
+  const targetLength=normalize(target).length;
+  const threshold=targetLength<=4?0.74:targetLength<=6?0.70:targetLength<=9?0.68:0.66;
   if(best>=threshold){countVoiceRepeat();}
   else{
    retryCorrectWord=true;
