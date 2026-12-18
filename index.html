@@ -9,7 +9,7 @@
 :root{--navy:#182f70;--yellow:#ffda36;--red:#ed3838;--ink:#172c63;--muted:#8d9ab8}
 *{box-sizing:border-box}body{margin:0;min-height:100vh;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink);background:linear-gradient(160deg,#bfeaff 0%,#e7f8dc 52%,#bfeaff 100%);padding:14px 14px calc(24px + env(safe-area-inset-bottom));}
 main{max-width:680px;margin:auto}.lesson{background:#fff;border:6px solid var(--navy);border-radius:46px;padding:24px 22px 20px;text-align:center;box-shadow:0 12px 25px #18346b22;min-height:650px;display:flex;flex-direction:column;justify-content:flex-start}
-.kid{font-size:clamp(92px,24vw,150px);line-height:1.2;margin:0 auto 8px;filter:drop-shadow(0 3px 1px #0001)}
+.kid{font-size:clamp(92px,24vw,150px);line-height:1.2;margin:0 auto 8px;filter:drop-shadow(0 3px 1px #0001);width:190px;height:175px;display:grid;place-items:center}.kid img{width:100%;height:100%;object-fit:contain;border-radius:22px}.addBox{background:#fff;border:4px solid var(--navy);border-radius:30px;padding:20px;margin:24px 0 10px;box-shadow:0 8px 18px #18346b18}.addBox h2{margin:0 0 14px;color:var(--navy);font-size:24px}.addBox input{width:100%;padding:14px 16px;border:2px solid #b8c7df;border-radius:16px;font-size:19px;margin:7px 0;outline-color:var(--navy);direction:auto}.addBtn{width:100%;border:0;border-radius:18px;background:var(--yellow);color:var(--navy);font-weight:800;font-size:21px;padding:14px;margin-top:8px;cursor:pointer}.addStatus{min-height:24px;font-size:14px;color:#52658b;margin-top:8px}
 .word{background:var(--navy);color:white;border-radius:28px;padding:20px 10px;font-size:clamp(44px,12vw,78px);font-weight:750;line-height:1.15;direction:ltr;min-height:125px;display:flex;align-items:center;justify-content:center;overflow-wrap:anywhere}
 .meaning{font-size:clamp(22px,6vw,32px);font-weight:700;margin:10px 0 12px;color:#263c7d}
 .startPrompt{background:var(--yellow);border-radius:24px;padding:15px 8px;font-size:clamp(27px,7vw,42px);font-weight:800;margin:0 0 22px}
@@ -39,11 +39,14 @@ main{max-width:680px;margin:auto}.lesson{background:#fff;border:6px solid var(--
 <button class="control" id="next" hidden style="grid-column:1 / -1;background:#18834a;box-shadow:0 4px 0 #0d5a32">التالي ⏭</button>
 </div>
 <nav class="words" id="words" aria-label="قائمة الكلمات"></nav>
+<section class="addBox"><h2>＋ إضافة كلمة جديدة</h2><input id="newEnglish" type="text" placeholder="الكلمة بالإنجليزية (مثال: Teacher)" autocomplete="off" dir="ltr"><input id="newArabic" type="text" placeholder="المعنى بالعربية" autocomplete="off"><button class="addBtn" id="addWord">إضافة الكلمة</button><div class="addStatus" id="addStatus">اكتب الكلمة ومعناها، وسنبحث لها تلقائياً عن صورة توضيحية.</div></section>
 </main>
 <script>
-const lessons=[
+const defaultLessons=[
 ["Teacher","معلّم","👨‍🏫"],["School","مدرسة","🏫"],["Housewife","ربة منزل","🏠"],["Engineer","مهندس","👷"],["Architect","مهندس معماري","📐"],["Doctor","طبيب","🧑‍⚕️"],["Nurse","ممرض","👩‍⚕️"],["Hospital","مستشفى","🏥"],["Pilot","طيار","👨‍✈️"],["Airport","مطار","✈️"],["Cook","طباخ","👨‍🍳"],["Laborer","عامل","👷‍♂️"],["Restaurant","مطعم","🍽️"]
 ];
+let customLessons=[];try{customLessons=JSON.parse(localStorage.getItem("khalid-custom-words")||"[]");if(!Array.isArray(customLessons))customLessons=[];}catch(e){customLessons=[];}
+let lessons=[...defaultLessons,...customLessons];
 let current=0,count=0,slowMode=false,installPrompt=null,recognition=null,isListening=false,advanceTimer=null,restartTimer=null;
 const $=id=>document.getElementById(id);
 const SpeechRecognition=window.SpeechRecognition||window.webkitSpeechRecognition;
@@ -51,7 +54,25 @@ function speak(rate=1){if(!('speechSynthesis'in window)){$('status').textContent
 speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(lessons[current][0]);u.lang='en-US';u.rate=rate;u.pitch=1;const voices=speechSynthesis.getVoices();const v=voices.find(x=>x.lang==='en-US')||voices.find(x=>x.lang.startsWith('en'));if(v)u.voice=v;
 $('status').textContent='استمع إلى النطق الصحيح مرة واحدة، ثم اضغط ابدأ وكرر الكلمة خمس مرات';u.onerror=()=>{$('status').textContent='تعذر تشغيل الصوت. تحقق من إعدادات الصوت.'};speechSynthesis.speak(u);}
 function renderDots(){$('dots').innerHTML=Array.from({length:5},(_,i)=>'<span class="dot '+(i<count?'done':'')+'">'+(i+1)+'</span>').join('');}
-function render(){const [en,ar,emoji]=lessons[current];$('word').textContent=en;$('meaning').textContent=ar+' '+emoji;$('prompt').textContent=count?'باقي '+(5-count)+' نطقات صحيحة':'اسمع الكلمة ثم انطقها';$('progress').textContent='الكلمة '+(current+1)+' من '+lessons.length;renderDots();$('start').disabled=false;$('start').textContent='ابدأ ▶';$('words').innerHTML=lessons.map((x,i)=>'<button class="wordBtn '+(i===current?'active':'')+(i>current?' locked':'')+'" data-i="'+i+'">'+x[0]+(i>current?' 🔒':'')+'</button>').join('');$('words').querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>{const i=+b.dataset.i;if(i<=current&&!isListening){current=i;count=0;render();speak();}else if(i>current){$('status').textContent='أكمل خمس نطقات صحيحة للكلمة الحالية أولاً';}}));}
+function render(){const [en,ar,emoji,imageUrl]=lessons[current];$('kid').innerHTML=imageUrl?'<img src="'+imageUrl.replace(/"/g,'&quot;')+'" alt="'+en.replace(/"/g,'&quot;')+'">':emoji;$('word').textContent=en;$('meaning').textContent=ar;$('prompt').textContent=count?'باقي '+(5-count)+' نطقات صحيحة':'اسمع الكلمة ثم انطقها';$('progress').textContent='الكلمة '+(current+1)+' من '+lessons.length;renderDots();$('start').disabled=false;$('start').textContent='ابدأ ▶';$('words').innerHTML=lessons.map((x,i)=>'<button class="wordBtn '+(i===current?'active':'')+(i>current?' locked':'')+'" data-i="'+i+'">'+x[0]+(i>current?' 🔒':'')+'</button>').join('');$('words').querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>{const i=+b.dataset.i;if(i<=current&&!isListening){current=i;count=0;render();speak();}else if(i>current){$('status').textContent='أكمل خمس نطقات صحيحة للكلمة الحالية أولاً';}}));}
+
+async function findWordPicture(word){
+ const url='https://commons.wikimedia.org/w/api.php?action=query&generator=search&gsrsearch='+encodeURIComponent('filetype:bitmap '+word)+'&gsrnamespace=6&gsrlimit=1&prop=imageinfo&iiprop=url&iiurlwidth=480&format=json&origin=*';
+ const res=await fetch(url);if(!res.ok)throw new Error('image search failed');
+ const data=await res.json();const pages=data.query?.pages||{};const page=Object.values(pages)[0];return page?.imageinfo?.[0]?.thumburl||page?.imageinfo?.[0]?.url||null;
+}
+function saveCustomWords(){localStorage.setItem('khalid-custom-words',JSON.stringify(customLessons));}
+async function addNewWord(){
+ const en=$('newEnglish').value.trim(),ar=$('newArabic').value.trim();
+ if(!en||!ar){$('addStatus').textContent='اكتب الكلمة الإنجليزية ومعناها بالعربية أولاً.';return;}
+ if(!/^[a-zA-Z][a-zA-Z -']*$/.test(en)){$('addStatus').textContent='اكتب الكلمة الإنجليزية بحروف إنجليزية فقط.';return;}
+ if(lessons.some(x=>x[0].toLowerCase()===en.toLowerCase())){$('addStatus').textContent='هذه الكلمة موجودة بالفعل في القائمة.';return;}
+ const item=[en,ar,'📘',null];customLessons.push(item);lessons.push(item);saveCustomWords();
+ current=lessons.length-1;count=0;render();$('newEnglish').value='';$('newArabic').value='';
+ $('addStatus').textContent='تمت إضافة الكلمة. نبحث الآن عن صورة توضيحية لها…';
+ try{const picture=await findWordPicture(en);if(picture){item[3]=picture;saveCustomWords();if(lessons[current]===item)render();$('addStatus').textContent='تمت إضافة الكلمة والصورة التوضيحية بنجاح.';}else{$('addStatus').textContent='أُضيفت الكلمة، لكن لم نعثر على صورة مناسبة. جرّب اسماً إنجليزياً أوضح.';}}
+ catch(e){$('addStatus').textContent='أُضيفت الكلمة، لكن تعذر تحميل الصورة حالياً. تحقق من الاتصال وحاول لاحقاً.';}
+}
 function normalize(s){return s.toLowerCase().replace(/[^a-z]/g,'').trim();}
 function stopListening(){isListening=false;clearTimeout(restartTimer);$('start').disabled=false;$('start').textContent='ابدأ ▶';if(recognition){try{recognition.abort();}catch(e){}}}
 function finishWord(){stopListening();$('prompt').textContent='أحسنت! اجتزت الكلمة ⭐';$('status').textContent='نجحت في '+lessons[current][0]+'! يمكنك إعادة التدريب أو الانتقال بنفسك.';$('start').disabled=true;$('start').textContent='تم الاجتياز ✓';$('again').disabled=false;$('again').textContent='إعادة 🔁';$('next').hidden=current===lessons.length-1;if(current===lessons.length-1){$('progress').textContent='أنهيت جميع الكلمات!';$('status').textContent='بطل! اجتزت جميع الكلمات كلها 🏆';}} 
@@ -62,6 +83,7 @@ function startPronunciationTest(){if(count>=5||isListening)return;if(!SpeechReco
 try{clearTimeout(restartTimer);recognition=new SpeechRecognition();recognition.lang='en-US';recognition.continuous=true;recognition.interimResults=false;recognition.maxAlternatives=3;isListening=true;$('start').disabled=true;$('start').textContent='🎤 يستمع لك';$('status').textContent='🎤 قل كلمة '+lessons[current][0]+' خمس مرات متتالية. لا تضغط أي زر؛ سأعدّ النطق الصحيح.';recognition.onresult=e=>{for(let i=e.resultIndex;i<e.results.length&&isListening;i++){if(!e.results[i].isFinal)continue;let transcript=e.results[i][0]?.transcript||'';handleSpokenResult(transcript);}};recognition.onerror=e=>{if(!isListening)return;if(e.error==='not-allowed'||e.error==='service-not-allowed'){stopListening();$('status').textContent='اسمح للتطبيق باستخدام الميكروفون من إعدادات المتصفح ثم حاول مجدداً.';}else if(e.error!=='no-speech'&&e.error!=='aborted'){$('status').textContent='حدث خلل في سماع الصوت. سأحاول الاستماع مجدداً…';}};recognition.onend=()=>{if(!isListening)return;clearTimeout(restartTimer);restartTimer=setTimeout(()=>{if(!isListening)return;try{recognition.start();}catch(e){}},250);};recognition.start();}catch(e){stopListening();$('status').textContent='تعذر تشغيل الميكروفون. تأكد من السماح بالوصول إليه.';}}
 function resetWord(){stopListening();clearTimeout(advanceTimer);count=0;render();$('next').hidden=true;$('again').disabled=false;$('status').textContent='بدأنا من جديد. استمع ثم اضغط ابدأ مرة واحدة وكرر الكلمة خمس مرات.';}
 $('start').addEventListener('click',startPronunciationTest);
+$('addWord').addEventListener('click',addNewWord);
 $('listen').addEventListener('click',()=>speak(1));
 $('again').addEventListener('click',resetWord);
 $('next').addEventListener('click',goNext);
