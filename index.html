@@ -46,7 +46,7 @@ const defaultLessons=[{id:'lesson-1',name:'الدرس الأول',words:[
 let lessons=[];try{const saved=JSON.parse(localStorage.getItem('khalid-lessons-v1')||'null');lessons=Array.isArray(saved)&&saved.length?saved:defaultLessons.map(x=>({...x,words:x.words.map((w,i)=>({id:x.id+'-'+i,en:w[0],ar:w[1],emoji:w[2],image:null}))}));}catch(e){lessons=defaultLessons.map(x=>({...x,words:x.words.map((w,i)=>({id:x.id+'-'+i,en:w[0],ar:w[1],emoji:w[2],image:null}))}));}
 try{const old=JSON.parse(localStorage.getItem('khalid-custom-words')||'[]');if(Array.isArray(old)&&old.length){old.forEach((w,i)=>{if(w&&w[0]&&!lessons[0].words.some(x=>x.en.toLowerCase()===w[0].toLowerCase()))lessons[0].words.push({id:'migrated-'+i,en:w[0],ar:w[1]||'',emoji:w[2]||'📘',image:w[3]||null});});localStorage.removeItem('khalid-custom-words');localStorage.setItem('khalid-lessons-v1',JSON.stringify(lessons));}}catch(e){}
 let lessonIndex=0,current=0,count=0,progressByWord={};try{progressByWord=JSON.parse(localStorage.getItem('khalid-word-progress')||'{}')||{};}catch(e){}
-let slowMode=false,installPrompt=null,recognition=null,isListening=false,restartTimer=null;
+let slowMode=false,installPrompt=null,isListening=false,audioStream=null,audioContext=null,analyser=null,micFrame=0,speechStartedAt=0,lastVoiceAt=0,voiceWasActive=false;
 const $=id=>document.getElementById(id),activeLesson=()=>lessons[lessonIndex],activeWord=()=>activeLesson()?.words[current];
 const wordKey=w=>w.id;
 function saveLessons(){localStorage.setItem('khalid-lessons-v1',JSON.stringify(lessons));}
@@ -69,10 +69,53 @@ $('motherLesson').onchange=renderManageWords;
 $('addWord').onclick=async()=>{const en=$('newEnglish').value.trim(),ar=$('newArabic').value.trim(),l=selectedMotherLesson();if(!l){$('addStatus').textContent='أنشئي درساً أولاً.';return;}if(!en||!ar){$('addStatus').textContent='اكتبي الكلمة الإنجليزية ومعناها بالعربية.';return;}if(!/^[a-zA-Z][a-zA-Z -']*$/.test(en)){$('addStatus').textContent='اكتبي الكلمة بحروف إنجليزية فقط.';return;}if(l.words.some(w=>w.en.toLowerCase()===en.toLowerCase())){$('addStatus').textContent='هذه الكلمة موجودة في هذا الدرس بالفعل.';return;}const item={id:'word-'+Date.now()+'-'+Math.random().toString(36).slice(2,7),en,ar,emoji:'📘',image:null};l.words.push(item);saveLessons();$('newEnglish').value='';$('newArabic').value='';renderAll();$('motherLesson').value=l.id;renderManageWords();$('addStatus').textContent='تمت إضافة الكلمة وحفظها. جارٍ البحث عن صورة توضيحية…';try{const pic=await findWordPicture(en);if(pic){item.image=pic;saveLessons();if(activeWord()?.id===item.id)renderWord();$('addStatus').textContent='تمت إضافة الكلمة والصورة بنجاح.';}else $('addStatus').textContent='تمت إضافة الكلمة. لم نعثر على صورة مناسبة، وستظهر أيقونة بديلة.';}catch(e){$('addStatus').textContent='تمت إضافة الكلمة. تعذر تحميل الصورة الآن، ويمكن لخالد التدرب عليها.';}};
 function normalize(s){return s.toLowerCase().replace(/[^a-z]/g,'').trim();}
 function similarity(a,b){const x=normalize(a),y=normalize(b);if(!x||!y)return 0;if(x===y)return 1;let prev=Array.from({length:y.length+1},(_,i)=>i);for(let i=1;i<=x.length;i++){const row=[i];for(let j=1;j<=y.length;j++)row[j]=Math.min(row[j-1]+1,prev[j]+1,prev[j-1]+(x[i-1]===y[j-1]?0:1));prev=row;}return 1-prev[y.length]/Math.max(x.length,y.length);}
-function stopListening(){isListening=false;clearTimeout(restartTimer);$('start').disabled=false;$('start').textContent='ابدأ ▶';if(recognition){try{recognition.abort();}catch(e){}}}
+function stopListening(){
+ isListening=false;if(micFrame)cancelAnimationFrame(micFrame);micFrame=0;
+ if(audioStream){audioStream.getTracks().forEach(t=>t.stop());audioStream=null;}
+ if(audioContext){audioContext.close().catch(()=>{});audioContext=null;}
+ analyser=null;voiceWasActive=false;speechStartedAt=0;lastVoiceAt=0;
+ $('start').disabled=false;$('start').textContent='ابدأ ▶';
+}
 function finishWord(){stopListening();$('prompt').textContent='أحسنت! اجتزت الكلمة ⭐';$('status').textContent='بطل يا خالد! نجحت في '+activeWord().en+' 🎉';$('start').disabled=true;$('start').textContent='تم الاجتياز ✓';renderWords();}
-function handleSpokenResult(result){if(!isListening)return;const target=activeWord().en;let alts=[];for(let i=0;i<result.length;i++){const t=result[i]?.transcript||'';if(t)alts.push(t);}if(!alts.length)return;const score=Math.max(...alts.map(a=>similarity(target,a)));const len=normalize(target).length,threshold=len<=5?.64:len<=8?.68:.74;if(score<threshold){$('status').textContent=score>=.45?'قريب يا بطل! 👏 اسمعها مرة ثانية وحاول.':'محاولة جميلة! 💪 حاول مرة ثانية، أنت تستطيع.';return;}count=Math.min(5,count+1);progressByWord[wordKey(activeWord())]=count;saveProgress();renderDots();renderWords();if(count>=5){finishWord();return;}$('prompt').textContent='باقي '+(5-count)+' محاولات';$('status').textContent='رائع يا خالد! ⭐ '+count+' من 5. استمر!';}
-function startPronunciationTest(){if(count>=5||isListening)return;const SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR){$('status').textContent='التعرف على الصوت غير مدعوم هنا. افتح التطبيق في Google Chrome واسمح بالميكروفون.';return;}try{recognition=new SR();recognition.lang='en-US';recognition.continuous=true;recognition.interimResults=false;recognition.maxAlternatives=4;isListening=true;$('start').disabled=true;$('start').textContent='🎤 يستمع لك';$('status').textContent='قل كلمة '+activeWord().en+' خمس مرات. أنا أسمعك يا بطل!';recognition.onresult=e=>{for(let i=e.resultIndex;i<e.results.length&&isListening;i++)if(e.results[i].isFinal)handleSpokenResult(e.results[i]);};recognition.onerror=e=>{if(!isListening)return;if(e.error==='not-allowed'||e.error==='service-not-allowed'){stopListening();$('status').textContent='اسمح للتطبيق باستخدام الميكروفون من إعدادات المتصفح.';}else if(e.error!=='no-speech'&&e.error!=='aborted')$('status').textContent='لم أسمعك جيداً، خذ نفساً وحاول مجدداً.';};recognition.onend=()=>{if(!isListening)return;clearTimeout(restartTimer);restartTimer=setTimeout(()=>{if(isListening)try{recognition.start();}catch(e){}},250);};recognition.start();}catch(e){stopListening();$('status').textContent='تعذر تشغيل الميكروفون. تحقق من الإذن.';}}
+function countVoiceRepeat(){
+ if(!isListening||count>=5)return;
+ count++;progressByWord[wordKey(activeWord())]=count;saveProgress();renderDots();renderWords();
+ if(count>=5){finishWord();return;}
+ $('prompt').textContent='باقي '+(5-count)+' محاولات';
+ $('status').textContent=['ممتاز يا خالد! 👏','صوت جميل! استمر يا بطل ⭐','أحسنت! كمل 👏','رائع جداً! بقي القليل 💛'][Math.min(count-1,3)];
+}
+function watchMicrophone(){
+ if(!isListening||!analyser)return;
+ const data=new Uint8Array(analyser.fftSize);analyser.getByteTimeDomainData(data);
+ let sum=0;for(let i=0;i<data.length;i++){const v=(data[i]-128)/128;sum+=v*v;}
+ const volume=Math.sqrt(sum/data.length),now=performance.now();
+ // Detect voice activity, not pronunciation. A short pause separates repetitions.
+ if(volume>0.022){
+  if(!voiceWasActive){voiceWasActive=true;speechStartedAt=now;}
+  lastVoiceAt=now;
+ }else if(voiceWasActive&&now-lastVoiceAt>650){
+  if(lastVoiceAt-speechStartedAt>180)countVoiceRepeat();
+  voiceWasActive=false;speechStartedAt=0;
+ }
+ if(isListening&&count<5)micFrame=requestAnimationFrame(watchMicrophone);
+}
+async function startPronunciationTest(){
+ if(count>=5||isListening)return;
+ if(!navigator.mediaDevices?.getUserMedia){$('status').textContent='الميكروفون غير متاح. افتح التطبيق من رابط HTTPS في Chrome واسمح بالميكروفون.';return;}
+ try{
+  $('status').textContent='جارٍ تشغيل الميكروفون…';
+  audioStream=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true,autoGainControl:true}});
+  const AudioCtx=window.AudioContext||window.webkitAudioContext;if(!AudioCtx)throw new Error('audio unsupported');
+  audioContext=new AudioCtx();if(audioContext.state==='suspended')await audioContext.resume();
+  const source=audioContext.createMediaStreamSource(audioStream);analyser=audioContext.createAnalyser();analyser.fftSize=2048;source.connect(analyser);
+  isListening=true;$('start').disabled=true;$('start').textContent='🎤 يستمع لك';
+  $('status').textContent='قل الكلمة بصوتك، ثم اسكت لحظة. سأحسب كل مرة أسمع فيها صوتك وأشجعك ❤️';
+  micFrame=requestAnimationFrame(watchMicrophone);
+ }catch(err){
+  stopListening();
+  $('status').textContent=err?.name==='NotAllowedError'?'اسمح للتطبيق باستخدام الميكروفون من إعدادات المتصفح ثم اضغط ابدأ.':'تعذر تشغيل الميكروفون. تأكد من فتح الرابط في Chrome والسماح بالميكروفون.';
+ }
+}
 function resetWord(){stopListening();count=0;progressByWord[wordKey(activeWord())]=0;saveProgress();renderWord();renderWords();$('status').textContent='بدأنا من جديد. اسمع الكلمة وحاول خمس مرات!';}
 $('start').onclick=startPronunciationTest;$('listen').onclick=()=>speak(1);$('again').onclick=resetWord;$('slow').onclick=()=>{slowMode=!slowMode;$('slow').textContent=slowMode?'عادي 🐇':'بطيء 🐢';speak(slowMode?.68:1);};
 renderAll();if(activeWord())count=progressByWord[wordKey(activeWord())]||0;renderWord();
