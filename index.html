@@ -96,7 +96,7 @@ function startPronunciationTest(){
   // Compare the whole transcript and individual spoken words so short phrases
   // do not unfairly fail, while keeping a higher bar for short target words.
   const best=alternatives.reduce((score,item)=>{
-   const parts=normalize(item.text).split(/\\s+/).filter(Boolean);
+   const parts=normalize(item.text).split(/\s+/).filter(Boolean);
    const candidates=[item.text,...parts];
    const scoreForItem=Math.max(...candidates.map(spoken=>similarity(spoken,target)));
    return Math.max(score, item.confidence<0.18?scoreForItem*0.85:scoreForItem);
