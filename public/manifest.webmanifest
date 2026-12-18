@@ -1,0 +1,10 @@
+{
+  "name": "خالد يتعلم الإنجليزية",
+  "short_name": "تعلم خالد",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#f3f5f8",
+  "theme_color": "#173e70",
+  "lang": "ar",
+  "dir": "rtl"
+}
