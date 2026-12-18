@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#173e70"><meta name="description" content="تطبيق خالد لتعلم الكلمات الإنجليزية بالصوت والتكرار">
+<link rel="manifest" href="/manifest.webmanifest">
+<title>خالد يتعلم الإنجليزية</title>
+<style>
+:root{--navy:#173e70;--gold:#c6a45c;--bg:#f3f5f8}*{box-sizing:border-box}body{margin:0;background:var(--bg);font-family:system-ui,-apple-system,"Segoe UI",sans-serif;color:#202b3b}.wrap{max-width:620px;margin:auto;padding:22px 16px 36px}.head{text-align:center;color:var(--navy);font-weight:800;font-size:25px;margin:10px 0 8px}.sub{text-align:center;color:#64748b;margin-bottom:18px}.progress{height:9px;background:#e1e7ef;border-radius:20px;overflow:hidden;margin:10px 0 8px}.bar{height:100%;background:var(--gold);width:0;transition:.2s}.meta{display:flex;justify-content:space-between;color:#53657b;font-size:14px}.card{background:white;border:1px solid #e5e9ef;border-top:5px solid var(--gold);border-radius:24px;padding:24px 16px;margin:18px 0;box-shadow:0 8px 25px #193b6410;text-align:center}.picture{font-size:86px;line-height:1.35;margin:4px 0 12px}.en{font-size:36px;font-weight:800;color:var(--navy);direction:ltr}.ar{font-size:22px;color:#536174;margin-top:5px}.count{font-size:18px;color:#16834c;font-weight:700;margin-top:18px}.btns{display:grid;grid-template-columns:1fr 1fr;gap:10px}.btn{border:0;border-radius:14px;padding:14px 10px;font-size:16px;font-weight:700;color:white;background:var(--navy);cursor:pointer}.gold{background:var(--gold);color:#172b46}.green{background:#16834c}.dark{background:#596579}.wide{grid-column:1/-1}.btn:disabled{opacity:.45}.hint{text-align:center;color:#78869a;font-size:13px;line-height:1.7;margin-top:14px}.footer{text-align:center;color:#8190a2;font-size:12px;margin-top:20px}dialog{border:0;border-radius:18px;max-width:90%;width:420px;padding:22px}input{width:100%;padding:12px;margin:7px 0;border:1px solid #d6deea;border-radius:10px;font-size:16px} @media(max-width:380px){.en{font-size:30px}.btn{font-size:14px;padding:13px 6px}}
+</style>
+</head>
+<body><main class="wrap">
+<div class="head">🌟 خالد يتعلم الإنجليزية</div><div class="sub">اسمع الكلمة، ثم كررها خمس مرات</div>
+<div class="meta"><span id="wordNo">الكلمة 1 من 13</span><span id="done">0 مكتملة</span></div><div class="progress"><div class="bar" id="bar"></div></div>
+<section class="card"><div class="picture" id="pic">👨‍🏫</div><div class="en" id="en">Teacher</div><div class="ar" id="ar">معلّم</div><div class="count" id="count">التكرار الصحيح: 0 / 5</div></section>
+<div class="btns">
+<button class="btn wide" id="listen">🔊 استمع إلى الكلمة</button>
+<button class="btn green wide" id="repeat">⭐ خالد نطقها بشكل صحيح</button>
+<button class="btn dark" id="retry">إعادة المحاولة</button><button class="btn gold" id="next">الكلمة التالية ←</button>
+<button class="btn wide" id="add">＋ إضافة كلمة جديدة</button>
+</div>
+<div class="hint">بعد سماع الكلمة، كررها بصوتك خمس مرات واضغط زر التأكيد في كل مرة.<br>يمكن تثبيت الصفحة على الشاشة الرئيسية. تعمل الكلمات المحفوظة دون إنترنت بعد أول فتح.</div>
+<div class="footer">تعلم ممتع يا خالد 💙</div>
+</main>
+<dialog id="dlg"><form method="dialog"><h3>إضافة كلمة جديدة</h3><input id="newEn" placeholder="الكلمة بالإنجليزية" required><input id="newAr" placeholder="المعنى بالعربية" required><input id="newPic" placeholder="رمز تعبيري للصورة (اختياري)" maxlength="8"><div class="btns"><button class="btn green" id="saveWord" value="save">حفظ الكلمة</button><button class="btn dark" value="cancel">إلغاء</button></div></form></dialog>
+<script>
+const defaults=[
+["Teacher","معلّم","👨‍🏫"],["School","مدرسة","🏫"],["Housewife","ربة منزل","🏠"],["Engineer","مهندس","👷"],["Architect","مهندس معماري","📐"],["Doctor","طبيب","🩺"],["Nurse","ممرض / ممرضة","👩‍⚕️"],["Hospital","مستشفى","🏥"],["Pilot","طيار","✈️"],["Airport","مطار","🛫"],["Cook","طباخ","👨‍🍳"],["Labor","عامل / عمل","🧰"],["Restaurant","مطعم","🍽️"]];
+let extra=JSON.parse(localStorage.getItem("khalid_extra")||"[]"),words=[...defaults,...extra],index=Number(localStorage.getItem("khalid_index")||0),count=Number(localStorage.getItem("khalid_count")||0);
+const $=id=>document.getElementById(id);
+function save(){localStorage.setItem("khalid_extra",JSON.stringify(extra));localStorage.setItem("khalid_index",index);localStorage.setItem("khalid_count",count)}
+function refresh(){index=Math.min(index,words.length-1);let w=words[index];$("pic").textContent=w[2]||"📘";$("en").textContent=w[0];$("ar").textContent=w[1];$("count").textContent="التكرار الصحيح: "+count+" / 5";$("wordNo").textContent="الكلمة "+(index+1)+" من "+words.length;$("done").textContent=words.filter((_,i)=>i<index).length+(count===5?1:0)+" مكتملة";$("bar").style.width=((index+(count/5))/words.length*100)+"%";$("next").disabled=count<5;save()}
+function speak(){if(!("speechSynthesis"in window)){alert("المتصفح لا يدعم النطق الصوتي");return}speechSynthesis.cancel();let u=new SpeechSynthesisUtterance(words[index][0]);u.lang="en-US";u.rate=.78;let voices=speechSynthesis.getVoices();let v=voices.find(x=>x.lang==="en-US")||voices.find(x=>x.lang.startsWith("en"));if(v)u.voice=v;speechSynthesis.speak(u)}
+$("listen").onclick=speak;$("repeat").onclick=()=>{if(count<5)count++;refresh();if(count===5)alert("أحسنت يا خالد! ⭐")};$("retry").onclick=()=>{count=0;refresh()};$("next").onclick=()=>{if(count<5)return;if(index<words.length-1){index++;count=0;refresh();speak()}else alert("ممتاز! أنهيت كل الكلمات 🏆")};
+$("add").onclick=()=>$("dlg").showModal();$("saveWord").onclick=e=>{let en=$("newEn").value.trim(),ar=$("newAr").value.trim(),pic=$("newPic").value.trim()||"📘";if(!en||!ar){e.preventDefault();alert("اكتب الكلمة ومعناها");return}extra.push([en,ar,pic]);words.push([en,ar,pic]);index=words.length-1;count=0;save();refresh();$("newEn").value=$("newAr").value=$("newPic").value=""};
+if("serviceWorker"in navigator)window.addEventListener("load",()=>navigator.serviceWorker.register("/sw.js").catch(()=>{}));refresh();
+</script></body></html>
