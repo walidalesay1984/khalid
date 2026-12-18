@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#182f70"><meta name="description" content="تطبيق خالد لتعلم الكلمات الإنجليزية بالصوت والتكرار">
+<link rel="manifest" href="/manifest.webmanifest"><link rel="icon" href="/icon.svg" type="image/svg+xml">
+<title>Khalid English | خالد يتعلم الإنجليزية</title>
+<style>
+:root{--navy:#182f70;--yellow:#ffda36;--red:#ed3838;--ink:#172c63;--muted:#8d9ab8}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink);background:linear-gradient(160deg,#bfeaff 0%,#e7f8dc 52%,#bfeaff 100%);padding:14px 14px calc(24px + env(safe-area-inset-bottom));}
+main{max-width:680px;margin:auto}.lesson{background:#fff;border:6px solid var(--navy);border-radius:46px;padding:24px 22px 20px;text-align:center;box-shadow:0 12px 25px #18346b22;min-height:650px;display:flex;flex-direction:column;justify-content:flex-start}
+.kid{font-size:clamp(92px,24vw,150px);line-height:1.2;margin:0 auto 8px;filter:drop-shadow(0 3px 1px #0001)}
+.word{background:var(--navy);color:white;border-radius:28px;padding:20px 10px;font-size:clamp(44px,12vw,78px);font-weight:750;line-height:1.15;direction:ltr;min-height:125px;display:flex;align-items:center;justify-content:center;overflow-wrap:anywhere}
+.meaning{font-size:clamp(22px,6vw,32px);font-weight:700;margin:10px 0 12px;color:#263c7d}
+.startPrompt{background:var(--yellow);border-radius:24px;padding:15px 8px;font-size:clamp(27px,7vw,42px);font-weight:800;margin:0 0 22px}
+.repeatLabel{font-size:24px;font-weight:700;direction:ltr;margin:2px 0 10px}.dots{display:flex;justify-content:center;gap:10px;direction:ltr}.dot{border:4px solid #a0a9c0;color:#a0a9c0;width:48px;height:48px;border-radius:50%;display:grid;place-items:center;font-size:26px;font-weight:700}.dot.done{background:var(--yellow);border-color:var(--navy);color:var(--navy)}
+.controls{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:18px 4px 0}.control{border:0;border-radius:48px;background:var(--navy);color:#fff;font-size:clamp(19px,5vw,26px);font-weight:750;padding:20px 8px;min-height:82px;cursor:pointer;box-shadow:0 4px 0 #0e1f50}.control:active{transform:translateY(3px);box-shadow:0 1px 0 #0e1f50}.control.start{background:var(--red);box-shadow:0 4px 0 #a91f1f}.control.slow{grid-column:2;background:var(--navy)}.control:disabled{opacity:.45}
+.words{display:flex;flex-wrap:wrap;justify-content:center;gap:9px;margin:28px 0 12px}.wordBtn{border:3px solid #8ea5c3;background:#ffffffb8;color:#52658b;border-radius:28px;padding:10px 16px;font-size:18px;font-weight:650;direction:ltr;cursor:pointer}.wordBtn.active{background:var(--yellow);border-color:var(--navy);color:#152b68}.wordBtn.locked{opacity:.55}.wordBtn:focus-visible,.control:focus-visible{outline:4px solid #ff9d20;outline-offset:3px}
+.topline{display:flex;justify-content:space-between;align-items:center;margin:2px 4px 12px;font-size:14px;color:#40547f}.install{background:#fff;border:2px solid var(--navy);color:var(--navy);border-radius:22px;padding:8px 14px;font-weight:750;cursor:pointer}.status{min-height:24px;font-size:15px;font-weight:700;color:#42557e;margin-top:10px}.progress{font-size:13px;color:#52658b;margin-top:12px}
+@media(max-width:390px){.lesson{padding:17px 14px;min-height:590px;border-radius:36px}.kid{font-size:95px}.word{min-height:105px}.control{min-height:70px;padding:15px 5px}.wordBtn{font-size:16px;padding:8px 12px}}
+</style></head>
+<body><main>
+<div class="topline"><span>⭐ أتعلم مع خالد</span><button class="install" id="installBtn" hidden>＋ تثبيت التطبيق</button></div>
+<section class="lesson" aria-live="polite">
+<div class="kid" aria-hidden="true">👦🏻</div>
+<div class="word" id="word">Ready?</div>
+<div class="meaning" id="meaning">مستعد يا خالد؟</div>
+<div class="startPrompt" id="prompt">اضغط ابدأ</div>
+<div class="repeatLabel">Repeat 5 times</div>
+<div class="dots" id="dots"><span class="dot">1</span><span class="dot">2</span><span class="dot">3</span><span class="dot">4</span><span class="dot">5</span></div>
+<div class="status" id="status">استمع للكلمة ثم كررها بصوتك</div>
+<div class="progress" id="progress">الكلمة 1 من 13</div>
+</section>
+<div class="controls">
+<button class="control" id="again">إعادة 🔁</button>
+<button class="control" id="listen">اسمع 🔊</button>
+<button class="control start" id="start">ابدأ ▶</button>
+<button class="control slow" id="slow">بطيء 🐢</button>
+</div>
+<nav class="words" id="words" aria-label="قائمة الكلمات"></nav>
+</main>
+<script>
+const lessons=[
+["Teacher","معلّم","👨‍🏫"],["School","مدرسة","🏫"],["Housewife","ربة منزل","🏠"],["Engineer","مهندس","👷"],["Architect","مهندس معماري","📐"],["Doctor","طبيب","🧑‍⚕️"],["Nurse","ممرض","👩‍⚕️"],["Hospital","مستشفى","🏥"],["Pilot","طيار","👨‍✈️"],["Airport","مطار","✈️"],["Cook","طباخ","👨‍🍳"],["Laborer","عامل","👷‍♂️"],["Restaurant","مطعم","🍽️"]
+];
+let current=0,count=0,slowMode=false,busy=false,installPrompt=null;
+const $=id=>document.getElementById(id);
+function speak(rate=1){if(!('speechSynthesis'in window)){ $('status').textContent='ميزة الصوت غير مدعومة في هذا المتصفح';return;}
+speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(lessons[current][0]);u.lang='en-US';u.rate=rate;u.pitch=1;const voices=speechSynthesis.getVoices();const v=voices.find(x=>x.lang==='en-US')||voices.find(x=>x.lang.startsWith('en'));if(v)u.voice=v;
+busy=true;$('status').textContent='استمع جيداً ثم كرر الكلمة';u.onend=()=>{busy=false;count=Math.min(5,count+1);renderDots();if(count===5){$('status').textContent='أحسنت يا بطل! افتحنا الكلمة التالية 🎉';$('prompt').textContent='ممتاز يا خالد!';}else{$('status').textContent='رائع! كررها مرة أخرى';}};u.onerror=()=>{busy=false;$('status').textContent='تعذر تشغيل الصوت. تأكد من إعدادات الصوت في الجهاز.'};speechSynthesis.speak(u);}
+function renderDots(){$('dots').innerHTML=Array.from({length:5},(_,i)=>'<span class="dot '+(i<count?'done':'')+'">'+(i+1)+'</span>').join('');}
+function render(){const [en,ar,emoji]=lessons[current];$('word').textContent=en;$('meaning').textContent=ar+' '+emoji;$('prompt').textContent=count?'كرر الكلمة بصوتك':'اضغط ابدأ';$('progress').textContent='الكلمة '+(current+1)+' من '+lessons.length;renderDots();$('words').innerHTML=lessons.map((x,i)=>'<button class="wordBtn '+(i===current?'active':'')+(i>current?' locked':'')+'" data-i="'+i+'">'+x[0]+(i>current?' 🔒':'')+'</button>').join('');$('words').querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>{const i=+b.dataset.i;if(i<=current){current=i;count=0;render();speak();}else if(current<lessons.length-1&&count>=5&&i===current+1){current=i;count=0;render();speak();}}));}
+function advance(){if(count<5){$('status').textContent='استمع وكرر خمس مرات أولاً';return;}if(current<lessons.length-1){current++;count=0;render();speak();}else{$('word').textContent='Amazing!';$('meaning').textContent='أكملت كل الكلمات يا بطل! 🏆';$('prompt').textContent='أحسنت يا خالد';$('status').textContent='يمكنك إعادة التدريب متى شئت';}}
+$('start').addEventListener('click',()=>{if(count>=5){advance();return;}speak(slowMode?.72:1);});
+$('listen').addEventListener('click',()=>speak(1));
+$('again').addEventListener('click',()=>{count=0;render();speak(slowMode?.72:1);});
+$('slow').addEventListener('click',()=>{slowMode=!slowMode;$('slow').textContent=slowMode?'عادي 🐇':'بطيء 🐢';speak(slowMode?.65:1);});
+render();
+if('serviceWorker'in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('/sw.js').catch(()=>{}));
+window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();installPrompt=e;$('installBtn').hidden=false;});
+$('installBtn').addEventListener('click',async()=>{if(!installPrompt)return;installPrompt.prompt();await installPrompt.userChoice;installPrompt=null;$('installBtn').hidden=true;});
+window.addEventListener('appinstalled',()=>{$('installBtn').hidden=true;$('status').textContent='تم تثبيت تطبيق خالد بنجاح!';});
+</script></body></html>
