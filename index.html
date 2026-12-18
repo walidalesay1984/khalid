@@ -7,121 +7,77 @@
 <title>Khalid English | خالد يتعلم الإنجليزية</title>
 <style>
 :root{--navy:#182f70;--yellow:#ffda36;--red:#ed3838;--ink:#172c63;--muted:#8d9ab8}
-*{box-sizing:border-box}body{margin:0;min-height:100vh;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink);background:linear-gradient(160deg,#bfeaff 0%,#e7f8dc 52%,#bfeaff 100%);padding:14px 14px calc(24px + env(safe-area-inset-bottom));}
-main{max-width:680px;margin:auto}.lesson{background:#fff;border:6px solid var(--navy);border-radius:46px;padding:24px 22px 20px;text-align:center;box-shadow:0 12px 25px #18346b22;min-height:650px;display:flex;flex-direction:column;justify-content:flex-start}
-.kid{font-size:clamp(92px,24vw,150px);line-height:1.2;margin:0 auto 8px;filter:drop-shadow(0 3px 1px #0001);width:190px;height:175px;display:grid;place-items:center}.kid img{width:100%;height:100%;object-fit:contain;border-radius:22px}.addBox{background:#fff;border:4px solid var(--navy);border-radius:30px;padding:20px;margin:24px 0 10px;box-shadow:0 8px 18px #18346b18}.addBox h2{margin:0 0 14px;color:var(--navy);font-size:24px}.addBox input{width:100%;padding:14px 16px;border:2px solid #b8c7df;border-radius:16px;font-size:19px;margin:7px 0;outline-color:var(--navy);direction:auto}.addBtn{width:100%;border:0;border-radius:18px;background:var(--yellow);color:var(--navy);font-weight:800;font-size:21px;padding:14px;margin-top:8px;cursor:pointer}.addStatus{min-height:24px;font-size:14px;color:#52658b;margin-top:8px}
-.word{background:var(--navy);color:white;border-radius:28px;padding:20px 10px;font-size:clamp(44px,12vw,78px);font-weight:750;line-height:1.15;direction:ltr;min-height:125px;display:flex;align-items:center;justify-content:center;overflow-wrap:anywhere}
-.meaning{font-size:clamp(22px,6vw,32px);font-weight:700;margin:10px 0 12px;color:#263c7d}
-.startPrompt{background:var(--yellow);border-radius:24px;padding:15px 8px;font-size:clamp(27px,7vw,42px);font-weight:800;margin:0 0 22px}
-.repeatLabel{font-size:24px;font-weight:700;direction:ltr;margin:2px 0 10px}.dots{display:flex;justify-content:center;gap:10px;direction:ltr}.dot{border:4px solid #a0a9c0;color:#a0a9c0;width:48px;height:48px;border-radius:50%;display:grid;place-items:center;font-size:26px;font-weight:700}.dot.done{background:var(--yellow);border-color:var(--navy);color:var(--navy)}
-.controls{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:18px 4px 0}.control{border:0;border-radius:48px;background:var(--navy);color:#fff;font-size:clamp(19px,5vw,26px);font-weight:750;padding:20px 8px;min-height:82px;cursor:pointer;box-shadow:0 4px 0 #0e1f50}.control:active{transform:translateY(3px);box-shadow:0 1px 0 #0e1f50}.control.start{background:var(--red);box-shadow:0 4px 0 #a91f1f}.control.slow{grid-column:2;background:var(--navy)}.control:disabled{opacity:.45}
-.words{display:flex;flex-wrap:wrap;justify-content:center;gap:9px;margin:28px 0 12px}.wordBtn{border:3px solid #8ea5c3;background:#ffffffb8;color:#52658b;border-radius:28px;padding:10px 16px;font-size:18px;font-weight:650;direction:ltr;cursor:pointer}.wordBtn.active{background:var(--yellow);border-color:var(--navy);color:#152b68}.wordBtn.locked{opacity:.55}.wordBtn:focus-visible,.control:focus-visible{outline:4px solid #ff9d20;outline-offset:3px}
-.topline{display:flex;justify-content:space-between;align-items:center;margin:2px 4px 12px;font-size:14px;color:#40547f}.install{background:#fff;border:2px solid var(--navy);color:var(--navy);border-radius:22px;padding:8px 14px;font-weight:750;cursor:pointer}.status{min-height:24px;font-size:15px;font-weight:700;color:#42557e;margin-top:10px}.progress{font-size:13px;color:#52658b;margin-top:12px}
-@media(max-width:390px){.lesson{padding:17px 14px;min-height:590px;border-radius:36px}.kid{font-size:95px}.word{min-height:105px}.control{min-height:70px;padding:15px 5px}.wordBtn{font-size:16px;padding:8px 12px}}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink);background:linear-gradient(160deg,#bfeaff 0%,#e7f8dc 52%,#bfeaff 100%);padding:14px 14px calc(24px + env(safe-area-inset-bottom))}
+main{max-width:680px;margin:auto}.topline{display:flex;justify-content:space-between;align-items:center;margin:2px 4px 12px;font-size:17px;color:#40547f;font-weight:800}.install{background:#fff;border:2px solid var(--navy);color:var(--navy);border-radius:22px;padding:8px 14px;font-weight:750;cursor:pointer}
+.tabs{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0 0 16px}.tab{border:3px solid var(--navy);border-radius:20px;background:#ffffffc9;color:var(--navy);padding:13px 8px;font-size:20px;font-weight:850;cursor:pointer}.tab.active{background:var(--yellow)}
+.lesson{background:#fff;border:6px solid var(--navy);border-radius:42px;padding:22px 18px 20px;text-align:center;box-shadow:0 12px 25px #18346b22;min-height:590px;display:flex;flex-direction:column;justify-content:flex-start}
+.kid{font-size:clamp(92px,24vw,150px);line-height:1.2;margin:0 auto 8px;width:170px;height:150px;display:grid;place-items:center}.kid img{width:100%;height:100%;object-fit:contain;border-radius:22px}
+.word{background:var(--navy);color:white;border-radius:28px;padding:20px 10px;font-size:clamp(44px,12vw,78px);font-weight:750;line-height:1.15;direction:ltr;min-height:120px;display:flex;align-items:center;justify-content:center;overflow-wrap:anywhere}
+.meaning{font-size:clamp(22px,6vw,32px);font-weight:700;margin:10px 0 12px;color:#263c7d}.startPrompt{background:var(--yellow);border-radius:24px;padding:14px 8px;font-size:clamp(25px,7vw,38px);font-weight:800;margin:0 0 18px}
+.repeatLabel{font-size:23px;font-weight:700;direction:ltr;margin:2px 0 10px}.dots{display:flex;justify-content:center;gap:10px;direction:ltr}.dot{border:4px solid #a0a9c0;color:#a0a9c0;width:45px;height:45px;border-radius:50%;display:grid;place-items:center;font-size:25px;font-weight:700}.dot.done{background:var(--yellow);border-color:var(--navy);color:var(--navy)}
+.controls{display:grid;grid-template-columns:repeat(3,1fr);gap:11px;margin:17px 4px 0}.control{border:0;border-radius:40px;background:var(--navy);color:#fff;font-size:clamp(18px,5vw,24px);font-weight:750;padding:17px 7px;min-height:72px;cursor:pointer;box-shadow:0 4px 0 #0e1f50}.control.start{background:var(--red);box-shadow:0 4px 0 #a91f1f}.control:disabled{opacity:.45}.status{min-height:25px;font-size:15px;font-weight:700;color:#42557e;margin-top:10px}.progress{font-size:13px;color:#52658b;margin-top:10px}
+.sectionTitle{font-size:23px;font-weight:900;margin:20px 4px 10px;color:var(--navy)}.lessonChoices,.words{display:flex;flex-wrap:wrap;justify-content:center;gap:9px;margin:10px 0 14px}.lessonBtn,.wordBtn{border:3px solid #8ea5c3;background:#ffffffd9;color:#52658b;border-radius:22px;padding:11px 15px;font-size:17px;font-weight:750;cursor:pointer}.lessonBtn.active,.wordBtn.active{background:var(--yellow);border-color:var(--navy);color:#152b68}.wordBtn{direction:ltr;border-radius:28px}
+.panel{background:#fff;border:4px solid var(--navy);border-radius:28px;padding:19px;margin:14px 0;box-shadow:0 8px 18px #18346b18}.panel h2{margin:0 0 13px;color:var(--navy);font-size:23px}.panel input,.panel select{width:100%;padding:13px 14px;border:2px solid #b8c7df;border-radius:15px;font-size:18px;margin:6px 0;outline-color:var(--navy);background:white}.panel input[dir=ltr]{text-align:left}.addBtn{width:100%;border:0;border-radius:17px;background:var(--yellow);color:var(--navy);font-weight:850;font-size:20px;padding:13px;margin-top:8px;cursor:pointer}.secondaryBtn{border:2px solid var(--navy);border-radius:16px;background:#fff;color:var(--navy);font-weight:800;font-size:16px;padding:10px 14px;cursor:pointer}.wordRow{display:flex;align-items:center;justify-content:space-between;gap:8px;background:#f0f5ff;border-radius:14px;padding:9px 11px;margin:7px 0}.wordRow span{direction:ltr;text-align:left;font-weight:750;overflow-wrap:anywhere}.wordRow small{color:#52658b}.danger{border:0;background:#ffe5e5;color:#a52323;border-radius:12px;padding:7px 10px;font-weight:800}.hint{color:#667797;font-size:14px;line-height:1.6;margin:8px 2px}
+@media(max-width:390px){.lesson{padding:16px 12px;min-height:550px;border-radius:34px}.kid{height:130px}.word{min-height:100px}.control{min-height:65px;padding:13px 4px}.dot{width:40px;height:40px}}
 </style></head>
 <body><main>
 <div class="topline"><span>⭐ أتعلم مع خالد</span><button class="install" id="installBtn" hidden>＋ تثبيت التطبيق</button></div>
-<section class="lesson" aria-live="polite">
-<div class="kid" id="kid" aria-hidden="true">👦🏻</div>
-<div class="word" id="word">Ready?</div>
-<div class="meaning" id="meaning">مستعد يا خالد؟</div>
-<div class="startPrompt" id="prompt">اضغط ابدأ</div>
-<div class="repeatLabel">Repeat 5 times</div>
-<div class="dots" id="dots"><span class="dot">1</span><span class="dot">2</span><span class="dot">3</span><span class="dot">4</span><span class="dot">5</span></div>
-<div class="status" id="status">استمع للكلمة ثم كررها بصوتك</div>
-<div class="progress" id="progress">الكلمة 1 من 13</div>
-</section>
-<div class="controls">
-<button class="control" id="again">إعادة 🔁</button>
-<button class="control" id="listen">اسمع 🔊</button>
-<button class="control start" id="start">ابدأ ▶</button>
-<button class="control slow" id="slow">بطيء 🐢</button>
-<button class="control" id="next" hidden style="grid-column:1 / -1;background:#18834a;box-shadow:0 4px 0 #0d5a32">التالي ⏭</button>
+<nav class="tabs"><button class="tab active" id="khalidTab">👦 تبويب خالد</button><button class="tab" id="motherTab">👩 تبويب الأم</button></nav>
+<section id="khalidView">
+<div class="sectionTitle">اختر الدرس الذي تريد تعلمه</div><div class="lessonChoices" id="lessonChoices"></div>
+<div class="lesson" aria-live="polite">
+<div class="kid" id="kid" aria-hidden="true">👦🏻</div><div class="word" id="word">Ready?</div><div class="meaning" id="meaning">مستعد يا خالد؟</div>
+<div class="startPrompt" id="prompt">اختر درساً وكلمة</div><div class="repeatLabel">Repeat 5 times</div><div class="dots" id="dots"></div>
+<div class="status" id="status">استمع للكلمة ثم كررها بصوتك</div><div class="progress" id="progress"></div>
 </div>
-<nav class="words" id="words" aria-label="قائمة الكلمات"></nav>
-<section class="addBox"><h2>＋ إضافة كلمة جديدة</h2><input id="newEnglish" type="text" placeholder="الكلمة بالإنجليزية (مثال: Teacher)" autocomplete="off" dir="ltr"><input id="newArabic" type="text" placeholder="المعنى بالعربية" autocomplete="off"><button class="addBtn" id="addWord">إضافة الكلمة</button><div class="addStatus" id="addStatus">اكتب الكلمة ومعناها، وسنبحث لها تلقائياً عن صورة توضيحية.</div></section>
+<div class="controls"><button class="control" id="again">إعادة 🔁</button><button class="control" id="listen">اسمع 🔊</button><button class="control start" id="start">ابدأ ▶</button><button class="control" id="slow" style="grid-column:2">بطيء 🐢</button></div>
+<div class="sectionTitle">كلمات الدرس — اختر أي كلمة</div><nav class="words" id="words" aria-label="كلمات الدرس"></nav>
+</section>
+<section id="motherView" hidden>
+<div class="panel"><h2>＋ إنشاء درس جديد</h2><input id="lessonName" placeholder="اسم الدرس (مثال: الدرس الأول)" maxlength="60"><button class="addBtn" id="addLesson">حفظ الدرس</button><div class="hint">أنشئي درساً لكل مجموعة كلمات، مثل الوظائف أو المدرسة أو العائلة.</div></div>
+<div class="panel"><h2>📚 إضافة كلمات إلى درس</h2><label for="motherLesson">اختاري الدرس</label><select id="motherLesson"></select><input id="newEnglish" type="text" placeholder="الكلمة بالإنجليزية (مثال: Teacher)" autocomplete="off" dir="ltr"><input id="newArabic" type="text" placeholder="المعنى بالعربية" autocomplete="off"><button class="addBtn" id="addWord">إضافة الكلمة إلى الدرس</button><div class="hint" id="addStatus">تُحفظ الكلمات على هذا الجهاز، وتظهر في تبويب خالد مباشرة.</div></div>
+<div class="panel"><h2>📝 كلمات الدرس المختار</h2><div id="manageWords"></div></div>
+</section>
 </main>
 <script>
-const defaultLessons=[
-["Teacher","معلّم","👨‍🏫"],["School","مدرسة","🏫"],["Housewife","ربة منزل","🏠"],["Engineer","مهندس","👷"],["Architect","مهندس معماري","📐"],["Doctor","طبيب","🧑‍⚕️"],["Nurse","ممرض","👩‍⚕️"],["Hospital","مستشفى","🏥"],["Pilot","طيار","👨‍✈️"],["Airport","مطار","✈️"],["Cook","طباخ","👨‍🍳"],["Laborer","عامل","👷‍♂️"],["Restaurant","مطعم","🍽️"]
-];
-let customLessons=[];try{customLessons=JSON.parse(localStorage.getItem("khalid-custom-words")||"[]");if(!Array.isArray(customLessons))customLessons=[];}catch(e){customLessons=[];}
-let lessons=[...defaultLessons,...customLessons];
-let current=0,count=0,progressByWord={},slowMode=false,installPrompt=null,recognition=null,isListening=false,advanceTimer=null,restartTimer=null;
-const $=id=>document.getElementById(id);
-const SpeechRecognition=window.SpeechRecognition||window.webkitSpeechRecognition;
-function speak(rate=1){if(!('speechSynthesis'in window)){$('status').textContent='ميزة الاستماع غير مدعومة في هذا المتصفح';return;}
-speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(lessons[current][0]);u.lang='en-US';u.rate=rate;u.pitch=1;const voices=speechSynthesis.getVoices();const v=voices.find(x=>x.lang==='en-US')||voices.find(x=>x.lang.startsWith('en'));if(v)u.voice=v;
-$('status').textContent='استمع إلى النطق الصحيح مرة واحدة، ثم اضغط ابدأ وكرر الكلمة خمس مرات';u.onerror=()=>{$('status').textContent='تعذر تشغيل الصوت. تحقق من إعدادات الصوت.'};speechSynthesis.speak(u);}
+const defaultLessons=[{id:'lesson-1',name:'الدرس الأول',words:[
+['Teacher','معلّم','👨‍🏫'],['School','مدرسة','🏫'],['Housewife','ربة منزل','🏠'],['Engineer','مهندس','👷'],['Architect','مهندس معماري','📐'],['Doctor','طبيب','🧑‍⚕️'],['Nurse','ممرض','👩‍⚕️'],['Hospital','مستشفى','🏥'],['Pilot','طيار','👨‍✈️'],['Airport','مطار','✈️'],['Cook','طباخ','👨‍🍳'],['Laborer','عامل','👷‍♂️'],['Restaurant','مطعم','🍽️']
+]}];
+let lessons=[];try{const saved=JSON.parse(localStorage.getItem('khalid-lessons-v1')||'null');lessons=Array.isArray(saved)&&saved.length?saved:defaultLessons.map(x=>({...x,words:x.words.map((w,i)=>({id:x.id+'-'+i,en:w[0],ar:w[1],emoji:w[2],image:null}))}));}catch(e){lessons=defaultLessons.map(x=>({...x,words:x.words.map((w,i)=>({id:x.id+'-'+i,en:w[0],ar:w[1],emoji:w[2],image:null}))}));}
+try{const old=JSON.parse(localStorage.getItem('khalid-custom-words')||'[]');if(Array.isArray(old)&&old.length){old.forEach((w,i)=>{if(w&&w[0]&&!lessons[0].words.some(x=>x.en.toLowerCase()===w[0].toLowerCase()))lessons[0].words.push({id:'migrated-'+i,en:w[0],ar:w[1]||'',emoji:w[2]||'📘',image:w[3]||null});});localStorage.removeItem('khalid-custom-words');localStorage.setItem('khalid-lessons-v1',JSON.stringify(lessons));}}catch(e){}
+let lessonIndex=0,current=0,count=0,progressByWord={};try{progressByWord=JSON.parse(localStorage.getItem('khalid-word-progress')||'{}')||{};}catch(e){}
+let slowMode=false,installPrompt=null,recognition=null,isListening=false,restartTimer=null;
+const $=id=>document.getElementById(id),activeLesson=()=>lessons[lessonIndex],activeWord=()=>activeLesson()?.words[current];
+const wordKey=w=>w.id;
+function saveLessons(){localStorage.setItem('khalid-lessons-v1',JSON.stringify(lessons));}
+function saveProgress(){localStorage.setItem('khalid-word-progress',JSON.stringify(progressByWord));}
+function speak(rate=1){const w=activeWord();if(!w)return;if(!('speechSynthesis'in window)){$('status').textContent='ميزة الاستماع غير مدعومة في هذا المتصفح';return;}speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(w.en);u.lang='en-US';u.rate=rate;u.pitch=1;const voices=speechSynthesis.getVoices();const v=voices.find(x=>x.lang==='en-US')||voices.find(x=>x.lang.startsWith('en'));if(v)u.voice=v;$('status').textContent='استمع إلى النطق الصحيح، ثم حاول يا بطل';speechSynthesis.speak(u);}
 function renderDots(){$('dots').innerHTML=Array.from({length:5},(_,i)=>'<span class="dot '+(i<count?'done':'')+'">'+(i+1)+'</span>').join('');}
-function render(){$('next').hidden=true;const [en,ar,emoji,imageUrl]=lessons[current];$('kid').innerHTML=imageUrl?'<img src="'+imageUrl.replace(/"/g,'&quot;')+'" alt="'+en.replace(/"/g,'&quot;')+'">':emoji;$('word').textContent=en;$('meaning').textContent=ar;$('prompt').textContent=count>=5?'أحسنت! اجتزت الكلمة ⭐':count?'باقي '+(5-count)+' محاولات':'اسمع الكلمة ثم انطقها';$('progress').textContent='اختر أي كلمة من القائمة وتدرّب عليها';renderDots();$('start').disabled=count>=5;$('start').textContent=count>=5?'تم الاجتياز ✓':'ابدأ ▶';$('words').innerHTML=lessons.map((x,i)=>'<button class="wordBtn '+(i===current?'active':'')+'" data-i="'+i+'">'+x[0]+((progressByWord[i]||0)>=5?' ✓':'')+'</button>').join('');$('words').querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>{const i=+b.dataset.i;if(isListening)stopListening();current=i;count=progressByWord[i]||0;render();$('status').textContent=count>=5?'رائع! هذه الكلمة اجتزتها. يمكنك إعادتها متى شئت.':'اخترت '+lessons[i][0]+'! اسمعها ثم ابدأ التدريب.';speak(slowMode?.65:1);}));}
-
-async function findWordPicture(word){
- const url='https://commons.wikimedia.org/w/api.php?action=query&generator=search&gsrsearch='+encodeURIComponent('filetype:bitmap '+word)+'&gsrnamespace=6&gsrlimit=1&prop=imageinfo&iiprop=url&iiurlwidth=480&format=json&origin=*';
- const res=await fetch(url);if(!res.ok)throw new Error('image search failed');
- const data=await res.json();const pages=data.query?.pages||{};const page=Object.values(pages)[0];return page?.imageinfo?.[0]?.thumburl||page?.imageinfo?.[0]?.url||null;
-}
-function saveCustomWords(){localStorage.setItem('khalid-custom-words',JSON.stringify(customLessons));}
-async function addNewWord(){
- const en=$('newEnglish').value.trim(),ar=$('newArabic').value.trim();
- if(!en||!ar){$('addStatus').textContent='اكتب الكلمة الإنجليزية ومعناها بالعربية أولاً.';return;}
- if(!/^[a-zA-Z][a-zA-Z -']*$/.test(en)){$('addStatus').textContent='اكتب الكلمة الإنجليزية بحروف إنجليزية فقط.';return;}
- if(lessons.some(x=>x[0].toLowerCase()===en.toLowerCase())){$('addStatus').textContent='هذه الكلمة موجودة بالفعل في القائمة.';return;}
- const item=[en,ar,'📘',null];customLessons.push(item);lessons.push(item);saveCustomWords();
- current=lessons.length-1;count=0;progressByWord[current]=0;render();$('newEnglish').value='';$('newArabic').value='';
- $('addStatus').textContent='تمت إضافة الكلمة. نبحث الآن عن صورة توضيحية لها…';
- try{const picture=await findWordPicture(en);if(picture){item[3]=picture;saveCustomWords();if(lessons[current]===item)render();$('addStatus').textContent='تمت إضافة الكلمة والصورة التوضيحية بنجاح.';}else{$('addStatus').textContent='أُضيفت الكلمة، لكن لم نعثر على صورة مناسبة. جرّب اسماً إنجليزياً أوضح.';}}
- catch(e){$('addStatus').textContent='أُضيفت الكلمة، لكن تعذر تحميل الصورة حالياً. تحقق من الاتصال وحاول لاحقاً.';}
-}
+function renderLessons(){const host=$('lessonChoices');host.replaceChildren();lessons.forEach((l,i)=>{const b=document.createElement('button');b.className='lessonBtn'+(i===lessonIndex?' active':'');b.textContent=l.name;b.onclick=()=>{if(isListening)stopListening();lessonIndex=i;current=0;count=progressByWord[wordKey(activeWord())]||0;renderAll();};host.append(b);});}
+function renderWords(){const host=$('words');host.replaceChildren();const list=activeLesson()?.words||[];list.forEach((w,i)=>{const b=document.createElement('button');b.className='wordBtn'+(i===current?' active':'');b.textContent=w.en+((progressByWord[wordKey(w)]||0)>=5?' ✓':'');b.onclick=()=>{if(isListening)stopListening();current=i;count=progressByWord[wordKey(w)]||0;renderWord();$('status').textContent=count>=5?'أحسنت! سبق واجتزت هذه الكلمة.':'اخترت '+w.en+'! استمع إليها وابدأ التدريب.';speak(slowMode?.7:1);};host.append(b);});}
+function renderWord(){const w=activeWord();if(!w){$('word').textContent='لا توجد كلمات';$('meaning').textContent='أضيفي كلمات من تبويب الأم';$('kid').textContent='📚';$('prompt').textContent='ابدأ بإضافة الكلمات';$('progress').textContent='';$('dots').replaceChildren();$('start').disabled=true;return;}
+$('kid').innerHTML=w.image?'<img src="'+w.image.replace(/"/g,'&quot;')+'" alt="">':w.emoji||'📘';$('word').textContent=w.en;$('meaning').textContent=w.ar;$('prompt').textContent=count>=5?'أحسنت! اجتزت الكلمة ⭐':count?'باقي '+(5-count)+' محاولات':'اسمع الكلمة ثم انطقها';$('progress').textContent=activeLesson().name+' — الكلمة '+(current+1)+' من '+activeLesson().words.length;renderDots();$('start').disabled=count>=5;$('start').textContent=count>=5?'تم الاجتياز ✓':'ابدأ ▶';}
+function renderAll(){renderLessons();renderWord();renderWords();renderMotherLessonSelect();renderManageWords();}
+async function findWordPicture(word){const url='https://commons.wikimedia.org/w/api.php?action=query&generator=search&gsrsearch='+encodeURIComponent('filetype:bitmap '+word)+'&gsrnamespace=6&gsrlimit=1&prop=imageinfo&iiprop=url&iiurlwidth=480&format=json&origin=*';const res=await fetch(url);if(!res.ok)throw new Error('image search failed');const data=await res.json();const page=Object.values(data.query?.pages||{})[0];return page?.imageinfo?.[0]?.thumburl||page?.imageinfo?.[0]?.url||null;}
+function renderMotherLessonSelect(){const s=$('motherLesson'),old=s.value;s.replaceChildren();lessons.forEach(l=>{const o=document.createElement('option');o.value=l.id;o.textContent=l.name;s.append(o);});if(lessons.some(l=>l.id===old))s.value=old;}
+function selectedMotherLesson(){return lessons.find(l=>l.id===$('motherLesson').value)||lessons[0];}
+function renderManageWords(){const host=$('manageWords');host.replaceChildren();const l=selectedMotherLesson();if(!l)return;const title=document.createElement('p');title.className='hint';title.textContent=l.name+' — '+l.words.length+' كلمة';host.append(title);l.words.forEach((w,i)=>{const row=document.createElement('div');row.className='wordRow';const info=document.createElement('div');const en=document.createElement('span');en.textContent=w.en+' ';const ar=document.createElement('small');ar.textContent='— '+w.ar;info.append(en,ar);const del=document.createElement('button');del.className='danger';del.textContent='حذف';del.onclick=()=>{if(!confirm('حذف كلمة '+w.en+'؟'))return;l.words.splice(i,1);delete progressByWord[wordKey(w)];saveLessons();saveProgress();if(lessonIndex>=lessons.length)lessonIndex=0;current=Math.min(current,Math.max(0,activeLesson().words.length-1));renderAll();};row.append(info,del);host.append(row);});if(!l.words.length){const p=document.createElement('p');p.className='hint';p.textContent='لا توجد كلمات في هذا الدرس بعد.';host.append(p);}}
+function switchTab(which){const mother=which==='mother';$('khalidView').hidden=mother;$('motherView').hidden=!mother;$('khalidTab').classList.toggle('active',!mother);$('motherTab').classList.toggle('active',mother);if(mother){renderMotherLessonSelect();renderManageWords();}}
+$('khalidTab').onclick=()=>switchTab('khalid');$('motherTab').onclick=()=>switchTab('mother');
+$('addLesson').onclick=()=>{const name=$('lessonName').value.trim();if(!name){$('lessonName').focus();return;}if(lessons.some(l=>l.name.toLowerCase()===name.toLowerCase())){alert('يوجد درس بهذا الاسم بالفعل.');return;}const id='lesson-'+Date.now();lessons.push({id,name,words:[]});saveLessons();$('lessonName').value='';lessonIndex=lessons.length-1;current=0;renderAll();$('motherLesson').value=id;$('addStatus').textContent='تم إنشاء '+name+' بنجاح. أضيفي كلماته الآن.';};
+$('motherLesson').onchange=renderManageWords;
+$('addWord').onclick=async()=>{const en=$('newEnglish').value.trim(),ar=$('newArabic').value.trim(),l=selectedMotherLesson();if(!l){$('addStatus').textContent='أنشئي درساً أولاً.';return;}if(!en||!ar){$('addStatus').textContent='اكتبي الكلمة الإنجليزية ومعناها بالعربية.';return;}if(!/^[a-zA-Z][a-zA-Z -']*$/.test(en)){$('addStatus').textContent='اكتبي الكلمة بحروف إنجليزية فقط.';return;}if(l.words.some(w=>w.en.toLowerCase()===en.toLowerCase())){$('addStatus').textContent='هذه الكلمة موجودة في هذا الدرس بالفعل.';return;}const item={id:'word-'+Date.now()+'-'+Math.random().toString(36).slice(2,7),en,ar,emoji:'📘',image:null};l.words.push(item);saveLessons();$('newEnglish').value='';$('newArabic').value='';renderAll();$('motherLesson').value=l.id;renderManageWords();$('addStatus').textContent='تمت إضافة الكلمة وحفظها. جارٍ البحث عن صورة توضيحية…';try{const pic=await findWordPicture(en);if(pic){item.image=pic;saveLessons();if(activeWord()?.id===item.id)renderWord();$('addStatus').textContent='تمت إضافة الكلمة والصورة بنجاح.';}else $('addStatus').textContent='تمت إضافة الكلمة. لم نعثر على صورة مناسبة، وستظهر أيقونة بديلة.';}catch(e){$('addStatus').textContent='تمت إضافة الكلمة. تعذر تحميل الصورة الآن، ويمكن لخالد التدرب عليها.';}};
 function normalize(s){return s.toLowerCase().replace(/[^a-z]/g,'').trim();}
-function pronunciationSimilarity(a,b){
- const x=normalize(a),y=normalize(b);if(!x||!y)return 0;if(x===y)return 1;
- const prev=Array.from({length:y.length+1},(_,i)=>i);
- let row;
- for(let i=1;i<=x.length;i++){
-  row=[i];
-  for(let j=1;j<=y.length;j++)row[j]=Math.min(row[j-1]+1,prev[j]+1,prev[j-1]+(x[i-1]===y[j-1]?0:1));
-  for(let j=0;j<=y.length;j++)prev[j]=row[j];
- }
- const distance=prev[y.length];
- const shorter=Math.min(x.length,y.length),longer=Math.max(x.length,y.length);
- if(shorter===0||longer===0)return 0;
- const score=1-distance/longer;
- const threshold=longer<=5?.64:longer<=8?.68:.74;
- return score>=threshold?score:score;
-}
+function similarity(a,b){const x=normalize(a),y=normalize(b);if(!x||!y)return 0;if(x===y)return 1;let prev=Array.from({length:y.length+1},(_,i)=>i);for(let i=1;i<=x.length;i++){const row=[i];for(let j=1;j<=y.length;j++)row[j]=Math.min(row[j-1]+1,prev[j]+1,prev[j-1]+(x[i-1]===y[j-1]?0:1));prev=row;}return 1-prev[y.length]/Math.max(x.length,y.length);}
 function stopListening(){isListening=false;clearTimeout(restartTimer);$('start').disabled=false;$('start').textContent='ابدأ ▶';if(recognition){try{recognition.abort();}catch(e){}}}
-function finishWord(){stopListening();$('prompt').textContent='أحسنت! اجتزت الكلمة ⭐';$('status').textContent='نجحت في '+lessons[current][0]+'! يمكنك إعادة التدريب أو الانتقال بنفسك.';$('start').disabled=true;$('start').textContent='تم الاجتياز ✓';$('again').disabled=false;$('again').textContent='إعادة 🔁';$('next').hidden=current===lessons.length-1;if(current===lessons.length-1){$('progress').textContent='أنهيت جميع الكلمات!';$('status').textContent='بطل! اجتزت جميع الكلمات كلها 🏆';}} 
-function goNext(){if(count<5){$('status').textContent='أكمل خمس نطقات صحيحة أولاً.';return;}if(current>=lessons.length-1)return;stopListening();current=(current+1)%lessons.length;count=progressByWord[current]||0;render();$('status').textContent='الكلمة التالية! استمع إليها ثم اضغط ابدأ مرة واحدة.';speak(slowMode?.72:1);}
-function handleSpokenResult(result){
- if(!isListening)return;
- const target=lessons[current][0],targetNorm=normalize(target);
- const alternatives=[];
- for(let i=0;i<result.length;i++){const alt=result[i]?.transcript||'';if(alt)alternatives.push(alt);}
- if(!alternatives.length)return;
- const best=alternatives.map(heard=>({heard,score:pronunciationSimilarity(targetNorm,heard)})).sort((a,b)=>b.score-a.score)[0];
- const threshold=targetNorm.length<=5?.64:targetNorm.length<=8?.68:.74;
- if(best.score<threshold){
-  $('status').textContent=best.score>=.45?'قريب يا بطل! 👏 اسمع الكلمة مرة ثانية وحاول بهدوء.':'محاولة جميلة يا خالد! 💪 اسمع الكلمة وحاول مرة ثانية.';
-  return;
- }
- count=Math.min(5,count+1);progressByWord[current]=count;renderDots();
- if(count>=5){finishWord();return;}
- $('prompt').textContent='باقي '+(5-count)+' محاولات';
- $('status').textContent='رائع يا خالد! ⭐ '+count+' من 5. نطقك قريب ومقبول، استمر!';
-}
-function startPronunciationTest(){if(count>=5||isListening)return;if(!SpeechRecognition){$('status').textContent='التعرف على النطق غير مدعوم هنا. افتح التطبيق في Google Chrome على أندرويد واسمح باستخدام الميكروفون.';return;}
-try{clearTimeout(restartTimer);recognition=new SpeechRecognition();recognition.lang='en-US';recognition.continuous=true;recognition.interimResults=false;recognition.maxAlternatives=3;isListening=true;$('start').disabled=true;$('start').textContent='🎤 يستمع لك';$('status').textContent='🎤 قل كلمة '+lessons[current][0]+' خمس مرات متتالية. لا تضغط أي زر؛ سأعدّ النطق الصحيح.';recognition.onresult=e=>{for(let i=e.resultIndex;i<e.results.length&&isListening;i++){if(!e.results[i].isFinal)continue;handleSpokenResult(e.results[i]);}};recognition.onerror=e=>{if(!isListening)return;if(e.error==='not-allowed'||e.error==='service-not-allowed'){stopListening();$('status').textContent='اسمح للتطبيق باستخدام الميكروفون من إعدادات المتصفح ثم حاول مجدداً.';}else if(e.error!=='no-speech'&&e.error!=='aborted'){$('status').textContent='حدث خلل في سماع الصوت. سأحاول الاستماع مجدداً…';}};recognition.onend=()=>{if(!isListening)return;clearTimeout(restartTimer);restartTimer=setTimeout(()=>{if(!isListening)return;try{recognition.start();}catch(e){}},250);};recognition.start();}catch(e){stopListening();$('status').textContent='تعذر تشغيل الميكروفون. تأكد من السماح بالوصول إليه.';}}
-function resetWord(){stopListening();clearTimeout(advanceTimer);count=0;progressByWord[current]=0;render();$('next').hidden=true;$('again').disabled=false;$('status').textContent='بدأنا من جديد. استمع ثم اضغط ابدأ مرة واحدة وكرر الكلمة خمس مرات.';}
-$('start').addEventListener('click',startPronunciationTest);
-$('addWord').addEventListener('click',addNewWord);
-$('listen').addEventListener('click',()=>speak(1));
-$('again').addEventListener('click',resetWord);
-$('next').addEventListener('click',goNext);
-$('slow').addEventListener('click',()=>{slowMode=!slowMode;$('slow').textContent=slowMode?'عادي 🐇':'بطيء 🐢';speak(slowMode?.65:1);});
-render();
+function finishWord(){stopListening();$('prompt').textContent='أحسنت! اجتزت الكلمة ⭐';$('status').textContent='بطل يا خالد! نجحت في '+activeWord().en+' 🎉';$('start').disabled=true;$('start').textContent='تم الاجتياز ✓';renderWords();}
+function handleSpokenResult(result){if(!isListening)return;const target=activeWord().en;let alts=[];for(let i=0;i<result.length;i++){const t=result[i]?.transcript||'';if(t)alts.push(t);}if(!alts.length)return;const score=Math.max(...alts.map(a=>similarity(target,a)));const len=normalize(target).length,threshold=len<=5?.64:len<=8?.68:.74;if(score<threshold){$('status').textContent=score>=.45?'قريب يا بطل! 👏 اسمعها مرة ثانية وحاول.':'محاولة جميلة! 💪 حاول مرة ثانية، أنت تستطيع.';return;}count=Math.min(5,count+1);progressByWord[wordKey(activeWord())]=count;saveProgress();renderDots();renderWords();if(count>=5){finishWord();return;}$('prompt').textContent='باقي '+(5-count)+' محاولات';$('status').textContent='رائع يا خالد! ⭐ '+count+' من 5. استمر!';}
+function startPronunciationTest(){if(count>=5||isListening)return;const SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR){$('status').textContent='التعرف على الصوت غير مدعوم هنا. افتح التطبيق في Google Chrome واسمح بالميكروفون.';return;}try{recognition=new SR();recognition.lang='en-US';recognition.continuous=true;recognition.interimResults=false;recognition.maxAlternatives=4;isListening=true;$('start').disabled=true;$('start').textContent='🎤 يستمع لك';$('status').textContent='قل كلمة '+activeWord().en+' خمس مرات. أنا أسمعك يا بطل!';recognition.onresult=e=>{for(let i=e.resultIndex;i<e.results.length&&isListening;i++)if(e.results[i].isFinal)handleSpokenResult(e.results[i]);};recognition.onerror=e=>{if(!isListening)return;if(e.error==='not-allowed'||e.error==='service-not-allowed'){stopListening();$('status').textContent='اسمح للتطبيق باستخدام الميكروفون من إعدادات المتصفح.';}else if(e.error!=='no-speech'&&e.error!=='aborted')$('status').textContent='لم أسمعك جيداً، خذ نفساً وحاول مجدداً.';};recognition.onend=()=>{if(!isListening)return;clearTimeout(restartTimer);restartTimer=setTimeout(()=>{if(isListening)try{recognition.start();}catch(e){}},250);};recognition.start();}catch(e){stopListening();$('status').textContent='تعذر تشغيل الميكروفون. تحقق من الإذن.';}}
+function resetWord(){stopListening();count=0;progressByWord[wordKey(activeWord())]=0;saveProgress();renderWord();renderWords();$('status').textContent='بدأنا من جديد. اسمع الكلمة وحاول خمس مرات!';}
+$('start').onclick=startPronunciationTest;$('listen').onclick=()=>speak(1);$('again').onclick=resetWord;$('slow').onclick=()=>{slowMode=!slowMode;$('slow').textContent=slowMode?'عادي 🐇':'بطيء 🐢';speak(slowMode?.68:1);};
+renderAll();if(activeWord())count=progressByWord[wordKey(activeWord())]||0;renderWord();
 if('serviceWorker'in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('/sw.js').catch(()=>{}));
 window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();installPrompt=e;$('installBtn').hidden=false;});
-$('installBtn').addEventListener('click',async()=>{if(!installPrompt)return;installPrompt.prompt();await installPrompt.userChoice;installPrompt=null;$('installBtn').hidden=true;});
-window.addEventListener('appinstalled',()=>{$('installBtn').hidden=true;$('status').textContent='تم تثبيت تطبيق خالد بنجاح!';});
+$('installBtn').onclick=async()=>{if(!installPrompt)return;installPrompt.prompt();await installPrompt.userChoice;installPrompt=null;$('installBtn').hidden=true;};
+window.addEventListener('appinstalled',()=>{$('installBtn').hidden=true;});
 </script></body></html>
