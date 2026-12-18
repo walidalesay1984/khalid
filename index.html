@@ -19,6 +19,26 @@ main{max-width:680px;margin:auto}.topline{display:flex;justify-content:space-bet
 .sectionTitle{font-size:23px;font-weight:900;margin:20px 4px 10px;color:var(--navy)}.lessonChoices,.words{display:flex;flex-wrap:wrap;justify-content:center;gap:9px;margin:10px 0 14px}.lessonBtn,.wordBtn{border:3px solid #8ea5c3;background:#ffffffd9;color:#52658b;border-radius:22px;padding:11px 15px;font-size:17px;font-weight:750;cursor:pointer}.lessonBtn.active,.wordBtn.active{background:var(--yellow);border-color:var(--navy);color:#152b68}.wordBtn{direction:ltr;border-radius:28px}
 .panel{background:#fff;border:4px solid var(--navy);border-radius:28px;padding:19px;margin:14px 0;box-shadow:0 8px 18px #18346b18}.panel h2{margin:0 0 13px;color:var(--navy);font-size:23px}.panel input,.panel select{width:100%;padding:13px 14px;border:2px solid #b8c7df;border-radius:15px;font-size:18px;margin:6px 0;outline-color:var(--navy);background:white}.panel input[dir=ltr]{text-align:left}.addBtn{width:100%;border:0;border-radius:17px;background:var(--yellow);color:var(--navy);font-weight:850;font-size:20px;padding:13px;margin-top:8px;cursor:pointer}.secondaryBtn{border:2px solid var(--navy);border-radius:16px;background:#fff;color:var(--navy);font-weight:800;font-size:16px;padding:10px 14px;cursor:pointer}.wordRow{display:flex;align-items:center;justify-content:space-between;gap:8px;background:#f0f5ff;border-radius:14px;padding:9px 11px;margin:7px 0}.wordRow span{direction:ltr;text-align:left;font-weight:750;overflow-wrap:anywhere}.wordRow small{color:#52658b}.danger{border:0;background:#ffe5e5;color:#a52323;border-radius:12px;padding:7px 10px;font-weight:800}.hint{color:#667797;font-size:14px;line-height:1.6;margin:8px 2px}
 @media(max-width:390px){.lesson{padding:16px 12px;min-height:550px;border-radius:34px}.kid{height:130px}.word{min-height:100px}.control{min-height:65px;padding:13px 4px}.dot{width:40px;height:40px}}
+/* Mother tab: compact, calm management layout */
+#motherView{max-width:560px;margin:0 auto;padding-bottom:12px}
+#motherView .panel{padding:12px 13px;margin:9px 0;border:2px solid #d7e1f1;border-radius:19px;box-shadow:0 4px 12px #18346b10}
+#motherView .panel h2{font-size:18px;margin:0 0 9px;line-height:1.35}
+#motherView .panel input,#motherView .panel select{font-size:15px;padding:10px 11px;margin:4px 0;border-width:1.5px;border-radius:12px;min-height:42px}
+#motherView .addBtn{font-size:16px;padding:10px 12px;margin-top:6px;border-radius:13px}
+#motherView .hint{font-size:12px;line-height:1.45;margin:6px 1px 1px}
+#motherView .wordRow{padding:7px 9px;margin:5px 0;border-radius:11px;font-size:14px}
+#motherView .wordRow span{font-size:14px}
+#motherView .wordRow small{font-size:12px}
+#motherView .danger{font-size:12px;padding:6px 9px}
+#motherView label{font-size:13px;font-weight:750;color:#52658b}
+#motherView .panel:first-child{background:#fffdf3;border-color:#f1df91}
+@media(max-width:390px){
+#motherView{padding:0 1px 10px}
+#motherView .panel{padding:10px 11px;margin:7px 0;border-radius:16px}
+#motherView .panel h2{font-size:16px}
+#motherView .panel input,#motherView .panel select{font-size:14px;min-height:39px;padding:8px 10px}
+#motherView .addBtn{font-size:15px;padding:9px}
+}
 </style></head>
 <body><main>
 <div class="topline"><span>⭐ أتعلم مع خالد</span><button class="install" id="installBtn" hidden>＋ تثبيت التطبيق</button></div>
